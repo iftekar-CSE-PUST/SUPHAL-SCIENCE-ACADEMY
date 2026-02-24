@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPHAL SCIENCE ACADEMY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4CAF50;
+            --dark: #1A1A2E;
+            --light: #F4F4F9;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Reset & Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--dark); color: white; overflow-x: hidden; min-height: 100vh; }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: linear-gradient(135deg, #1A1A2E, #16213E, #0F3460);
+            overflow: hidden;
+        }
+        .circle {
+            position: absolute; border-radius: 50%; background: var(--primary);
+            filter: blur(80px); opacity: 0.4; animation: float 10s infinite alternate;
+        }
+        .circle:nth-child(1) { width: 300px; height: 300px; top: -100px; left: -100px; }
+        .circle:nth-child(2) { width: 400px; height: 400px; bottom: -100px; right: -100px; background: #E94560; animation-duration: 15s; }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Navbar */
+        nav { display: flex; justify-content: space-between; padding: 20px 50px; background: rgba(26, 26, 46, 0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--glass-border); }
+        .logo { font-size: 24px; font-weight: 700; color: white; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--primary); }
+
+        /* General Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .hidden { display: none !important; }
+        
+        /* Section Animations */
+        .fade-in { animation: fadeIn 0.8s ease-in-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page - Hero */
+        .hero { text-align: center; margin-bottom: 60px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.2rem; color: #ccc; margin-bottom: 30px; }
+
+        /* Class Grid */
+        .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .class-card {
+            background: var(--glass); border: 1px solid var(--glass-border); border-radius: 15px;
+            padding: 30px; text-align: center; cursor: pointer; transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .class-card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.15); box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3); }
+        .class-card i { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+        .class-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+
+        /* Exam Page */
+        .exam-container { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 40px; backdrop-filter: blur(10px); max-width: 800px; margin: 0 auto; }
+        .exam-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 30px; }
+        
+        /* Progress Bar */
+        .progress-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.4s ease; }
+
+        .question-text { font-size: 1.5rem; margin-bottom: 30px; font-weight: 600; }
+        
+        .options { display: flex; flex-direction: column; gap: 15px; }
+        .option { 
+            background: rgba(255,255,255,0.05); padding: 15px 25px; border-radius: 10px; 
+            border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 15px; font-size: 1.1rem;
+        }
+        .option:hover { background: rgba(255,255,255,0.1); border-color: var(--primary); }
+        .option.selected { background: var(--primary); border-color: var(--primary); font-weight: 600; }
+        
+        .btn { 
+            background: var(--primary); color: white; border: none; padding: 12px 30px; 
+            border-radius: 8px; font-size: 1.1rem; cursor: pointer; margin-top: 30px; 
+            transition: all 0.3s ease; font-weight: 600; width: 100%;
+        }
+        .btn:hover { background: #5750D1; box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4); }
+
+        /* Result Page */
+        .result-container { text-align: center; padding: 50px; background: var(--glass); border-radius: 20px; backdrop-filter: blur(10px); max-width: 600px; margin: 0 auto; }
+        .score-circle { 
+            width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(var(--secondary) 0%, transparent 0%);
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 2rem; font-weight: bold; position: relative;
+        }
+        .score-circle::before { content: ""; position: absolute; width: 130px; height: 130px; background: var(--dark); border-radius: 50%; }
+        .score-text { position: relative; z-index: 1; }
+        .result-msg { font-size: 1.5rem; margin-bottom: 20px; }
+        .btn-restart { background: var(--secondary); margin-top: 20px; }
+        .btn-restart:hover { background: #3e8e41; }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><i class="fa-solid fa-graduation-cap"></i> SUPHAL SCIENCE ACADEMY</div>
+        <div style="cursor: pointer;" onclick="goHome()"><i class="fa-solid fa-house"></i> Home</div>
+    </nav>
+
+    <!-- App Container -->
+    <div class="container" id="app">
+        
+        <!-- View 1: Home / Class Selection -->
+        <div id="home-view" class="fade-in">
+            <div class="hero">
+                <h1>Welcome to <span>SSA</span></h1>
+                <p>Select your class and start your interactive MCQ assessment.</p>
+            </div>
+            
+            <div class="class-grid">
+                <div class="class-card" onclick="startExam(6)">
+                    <i class="fa-solid fa-6"></i><h3>Class 6</h3><p>Basic Science, Math & English</p>
+                </div>
+                <div class="class-card" onclick="startExam(7)">
+                    <i class="fa-solid fa-7"></i><h3>Class 7</h3><p>Intermediate Subjects</p>
+                </div>
+                <div class="class-card" onclick="startExam(8)">
+                    <i class="fa-solid fa-8"></i><h3>Class 8</h3><p>Pre-High School Syllabus</p>
+                </div>
+                <div class="class-card" onclick="startExam(9)">
+                    <i class="fa-solid fa-9"></i><h3>Class 9</h3><p>High School Foundation</p>
+                </div>
+                <div class="class-card" onclick="startExam(10)">
+                    <i class="fa-solid fa-1"></i><i class="fa-solid fa-0"></i><h3>Class 10</h3><p>SSC Exam Prep</p>
+                </div>
+                <div class="class-card" onclick="startExam(11)">
+                    <i class="fa-solid fa-1"></i><i class="fa-solid fa-1"></i><h3>Class 11</h3><p>College Level Basics</p>
+                </div>
+                <div class="class-card" onclick="startExam(12)">
+                    <i class="fa-solid fa-1"></i><i class="fa-solid fa-2"></i><h3>Class 12</h3><p>HSC Exam Prep</p>
+                </div>
+                <div class="class-card" onclick="startExam(13)">
+                    <i class="fa-solid fa-1"></i><i class="fa-solid fa-2"></i><h3>Admission</h3><p>Pre-University Advanced</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 2: Exam Interface -->
+        <div id="exam-view" class="hidden fade-in">
+            <div class="exam-container">
+                <div class="exam-header">
+                    <h2 id="exam-title">Class 10 Exam</h2>
+                    <span id="question-tracker">Question 1/5</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-text" id="question-text">Loading question...</div>
+                
+                <div class="options" id="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <button class="btn hidden" id="next-btn" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- View 3: Results -->
+        <div id="result-view" class="hidden fade-in">
+            <div class="result-container">
+                <h2>Exam Completed!</h2>
+                <p style="margin-bottom: 30px; color: #ccc;">Here is your performance summary</p>
+                
+                <div class="score-circle" id="score-circle">
+                    <div class="score-text" id="score-text">0%</div>
+                </div>
+                
+                <div class="result-msg" id="result-msg">Great Job!</div>
+                <p>You scored <strong id="score-raw">0</strong> out of <strong id="total-raw">0</strong>.</p>
+
+                <button class="btn btn-restart" onclick="goHome()"><i class="fa-solid fa-rotate-right"></i> Back to Home</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- MCQ Database (Expandable) ---
+        // I have added a few sample questions for each class. You can easily add more below.
+        const mcqData = {
+            6: [
+                { q: "What is the boiling point of water?", options: ["90°C", "100°C", "120°C", "80°C"], answer: 1 },
+                { q: "Which planet is known as the Red Planet?", options: ["Venus", "Jupiter", "Mars", "Saturn"], answer: 2 },
+                { q: "What is 15 + 25?", options: ["30", "40", "45", "50"], answer: 1 }
+            ],
+            7: [
+                { q: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"], answer: 1 },
+                { q: "What is the chemical symbol for Gold?", options: ["Au", "Ag", "Go", "Gd"], answer: 0 },
+                { q: "Solve: 5x = 25. What is x?", options: ["4", "5", "6", "10"], answer: 1 }
+            ],
+            8: [
+                { q: "Which gas do plants absorb during photosynthesis?", options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], answer: 2 },
+                { q: "The square root of 144 is:", options: ["10", "12", "14", "16"], answer: 1 },
+                { q: "Who was the first person to step on the moon?", options: ["Yuri Gagarin", "Buzz Aldrin", "Neil Armstrong", "Michael Collins"], answer: 2 }
+            ],
+            9: [
+                { q: "What is the SI unit of Force?", options: ["Joule", "Newton", "Pascal", "Watt"], answer: 1 },
+                { q: "Which blood cells help in blood clotting?", options: ["Red Blood Cells", "White Blood Cells", "Platelets", "Plasma"], answer: 2 },
+                { q: "Calculate the area of a rectangle with length 10m and width 5m.", options: ["50 m²", "15 m²", "100 m²", "25 m²"], answer: 0 }
+            ],
+            10: [
+                { q: "In physics, what does 'V' stand for in Ohm's Law (V = IR)?", options: ["Velocity", "Volume", "Voltage", "Vector"], answer: 2 },
+                { q: "What is the formula of Sulfuric Acid?", options: ["H2SO3", "H2SO4", "HCl", "HNO3"], answer: 1 },
+                { q: "Which part of the brain controls voluntary actions?", options: ["Cerebrum", "Cerebellum", "Medulla", "Pons"], answer: 0 }
+            ],
+            11: [
+                { q: "What is the derivative of x²?", options: ["x", "2x", "x³/3", "2"], answer: 1 },
+                { q: "Which element has atomic number 6?", options: ["Nitrogen", "Oxygen", "Carbon", "Boron"], answer: 2 },
+                { q: "What is the speed of light in a vacuum?", options: ["3 x 10^8 m/s", "3 x 10^5 m/s", "3 x 10^10 m/s", "3 x 10^6 m/s"], answer: 0 }
+            ],
+            12: [
+                { q: "Integration of cos(x) dx is?", options: ["-sin(x) + C", "sin(x) + C", "cos²(x) + C", "-cos(x) + C"], answer: 1 },
+                { q: "In organic chemistry, alkynes contain which type of bond?", options: ["Single", "Double", "Triple", "Ionic"], answer: 2 },
+                { q: "What logic gate produces a HIGH output only when all inputs are HIGH?", options: ["OR", "NOR", "NAND", "AND"], answer: 3 }
+            ]
+        };
+
+        // --- App State Variables ---
+        let currentClass = null;
+        let questions = [];
+        let currentQIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        // --- DOM Elements ---
+        const views = {
+            home: document.getElementById('home-view'),
+            exam: document.getElementById('exam-view'),
+            result: document.getElementById('result-view')
+        };
+        const elements = {
+            title: document.getElementById('exam-title'),
+            tracker: document.getElementById('question-tracker'),
+            qText: document.getElementById('question-text'),
+            options: document.getElementById('options-container'),
+            nextBtn: document.getElementById('next-btn'),
+            progressFill: document.getElementById('progress-fill'),
+            scoreCircle: document.getElementById('score-circle'),
+            scoreText: document.getElementById('score-text'),
+            scoreRaw: document.getElementById('score-raw'),
+            totalRaw: document.getElementById('total-raw'),
+            resultMsg: document.getElementById('result-msg')
+        };
+
+        // --- Functions ---
+        function switchView(viewName) {
+            Object.values(views).forEach(v => v.classList.add('hidden'));
+            views[viewName].classList.remove('hidden');
+            // Re-trigger animation
+            views[viewName].classList.remove('fade-in');
+            void views[viewName].offsetWidth; // trigger reflow
+            views[viewName].classList.add('fade-in');
+        }
+
+        function goHome() {
+            switchView('home');
+        }
+
+        function startExam(cls) {
+            currentClass = cls;
+            questions = mcqData[cls];
+            currentQIndex = 0;
+            score = 0;
+            
+            elements.title.innerHTML = `<i class="fa-solid fa-book"></i> Class ${cls} Assessment`;
+            switchView('exam');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            elements.nextBtn.classList.add('hidden');
+            
+            const q = questions[currentQIndex];
+            elements.tracker.innerText = `Question ${currentQIndex + 1} of ${questions.length}`;
+            elements.qText.innerText = q.q;
+            
+            // Update Progress Bar
+            const progress = ((currentQIndex) / questions.length) * 100;
+            elements.progressFill.style.width = `${progress}%`;
+
+            // Render Options
+            elements.options.innerHTML = '';
+            const labels = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((opt, index) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option fade-in';
+                optDiv.style.animationDelay = `${index * 0.1}s`;
+                optDiv.innerHTML = `<strong>${labels[index]}.</strong> ${opt}`;
+                optDiv.onclick = () => selectOption(index, optDiv);
+                elements.options.appendChild(optDiv);
+            });
+        }
+
+        function selectOption(index, element) {
+            selectedOption = index;
+            
+            // Remove selection from all
+            Array.from(elements.options.children).forEach(child => {
+                child.classList.remove('selected');
+            });
+            
+            // Add selection to clicked
+            element.classList.add('selected');
+            
+            // Show Next Button
+            elements.nextBtn.classList.remove('hidden');
+            
+            // Change button text if last question
+            if (currentQIndex === questions.length - 1) {
+                elements.nextBtn.innerHTML = `Submit Exam <i class="fa-solid fa-check"></i>`;
+                elements.nextBtn.style.background = "var(--secondary)";
+            } else {
+                elements.nextBtn.innerHTML = `Next Question <i class="fa-solid fa-arrow-right"></i>`;
+                elements.nextBtn.style.background = "var(--primary)";
+            }
+        }
+
+        function nextQuestion() {
+            // Check Answer
+            if (selectedOption === questions[currentQIndex].answer) {
+                score++;
+            }
+
+            currentQIndex++;
+
+            if (currentQIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            // Final Progress bar fill
+            elements.progressFill.style.width = `100%`;
+            
+            setTimeout(() => {
+                switchView('result');
+                
+                const percentage = Math.round((score / questions.length) * 100);
+                elements.scoreRaw.innerText = score;
+                elements.totalRaw.innerText = questions.length;
+                
+                // Animate circular progress
+                let currentPercent = 0;
+                let color = percentage >= 50 ? "var(--secondary)" : "#E94560";
+                
+                const interval = setInterval(() => {
+                    if (currentPercent >= percentage) {
+                        clearInterval(interval);
+                    } else {
+                        currentPercent++;
+                        elements.scoreText.innerText = `${currentPercent}%`;
+                        elements.scoreCircle.style.background = `conic-gradient(${color} ${currentPercent * 3.6}deg, rgba(255,255,255,0.1) 0deg)`;
+                    }
+                }, 20);
+
+                if (percentage === 100) elements.resultMsg.innerText = "Excellent! Perfect Score!";
+                else if (percentage >= 70) elements.resultMsg.innerText = "Great Job!";
+                else if (percentage >= 50) elements.resultMsg.innerText = "Good Effort! Keep Practicing.";
+                else elements.resultMsg.innerText = "Needs Improvement. Review your subjects.";
+                
+            }, 300);
+        }
+    </script>
+</body>
+</html>
